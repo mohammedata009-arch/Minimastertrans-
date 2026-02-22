@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة البرامج التخصصية | تمرين المتلازمات</title>
+    <style>
+        :root {
+            --primary: #1e3799; --accent: #fa983a; --success: #38ada9;
+            --error: #eb2f06; --bg: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg); margin: 0; padding-top: 110px;
+            display: flex; justify-content: center; user-select: none;
+        }
+        /* الهوية البصرية للمنصة */
+        .platform-header {
+            position: fixed; top: 0; width: 100%; background: var(--primary);
+            color: white; padding: 15px 0; text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 1000;
+        }
+        .platform-header h1 { margin: 0; font-size: 1.4rem; }
+        .platform-header p { margin: 5px 0 0; font-size: 0.9rem; color: #dcdde1; }
+
+        #quiz-card {
+            background: white; width: 95%; max-width: 700px;
+            padding: 35px; border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1); text-align: center;
+        }
+        .progress-container { background: #eee; height: 12px; border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
+        #progress-bar { background: var(--accent); width: 0%; height: 100%; transition: 0.5s; }
+
+        .question-box { background: #f1f2f6; padding: 25px; border-radius: 15px; margin-bottom: 25px; }
+        .question-text { font-size: 1.5rem; color: var(--primary); font-weight: bold; direction: ltr; margin-bottom: 15px; }
+        
+        .speak-btn {
+            background: white; color: var(--primary); border: 2px solid var(--primary);
+            padding: 6px 18px; border-radius: 20px; cursor: pointer; font-weight: bold;
+            transition: 0.3s;
+        }
+        .speak-btn:hover { background: var(--primary); color: white; }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; direction: ltr; }
+        .option-btn {
+            background: #fff; border: 2px solid #dcdde1; padding: 18px;
+            border-radius: 12px; cursor: pointer; font-size: 1.1rem; transition: 0.2s;
+        }
+        .option-btn:hover { border-color: var(--accent); transform: scale(1.02); }
+
+        /* نوافذ الشرح */
+        #modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); display: none; justify-content: center;
+            align-items: center; z-index: 2000;
+        }
+        .modal-content {
+            background: white; padding: 35px; border-radius: 20px;
+            width: 85%; max-width: 500px; text-align: center;
+        }
+        .guide-txt { color: #2f3542; line-height: 1.7; font-size: 1.15rem; margin: 25px 0; }
+        
+        .shake { animation: shake 0.4s; }
+        @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-8px);} 75% {transform: translateX(8px);} }
+        
+        .final-btn { background: #25D366; color: white; padding: 15px; border: none; border-radius: 10px; width: 100%; font-size: 1.2rem; cursor: pointer; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <header class="platform-header">
+        <h1>منصة البرامج التخصصية</h1>
+        <p>إدارة الأستاذ: محمد طه عطا المنان | متلازمات الصفة والاسم</p>
+    </header>
+
+    <div id="quiz-card">
+        <div class="progress-container"><div id="progress-bar"></div></div>
+        <div id="quiz-body">
+            <div class="question-box">
+                <div class="question-text" id="q-text"></div>
+                <button class="speak-btn" onclick="readOutLoud()">🔊 نطق الجملة للمتدربين</button>
+            </div>
+            <div class="options-grid" id="options-box"></div>
+        </div>
+    </div>
+
+    <div id="modal">
+        <div class="modal-content">
+            <h2 id="modal-res"></h2>
+            <div class="guide-txt" id="modal-exp"></div>
+            <button onclick="closeModal()" style="background: var(--primary); color: white; padding: 12px 30px; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem;">المتابعة</button>
+        </div>
+    </div>
+
+    <audio id="s-correct" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+    <audio id="s-wrong" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+    <script>
+        const questions = [
+            { q: "A heavy rain flooded the streets.", opt: ["heavy", "strong", "big", "hard"], c: 0, e: "أيها المتدربين، 'Heavy' هي الصفة المعيارية للمطر الغزير في الإنجليزية." },
+            { q: "She has a broad accent.", opt: ["wide", "broad", "large", "big"], c: 1, e: "نستخدم 'Broad' أو 'Strong' مع اللهجة (Accent)." },
+            { q: "He made a grave mistake.", opt: ["deep", "grave", "hard", "high"], c: 1, e: "الخطأ الجسيم جداً يوصف بـ 'Grave mistake' أو 'Serious'." },
+            { q: "I have a splitting headache.", opt: ["breaking", "splitting", "cutting", "hitting"], c: 1, e: "الصداع الشديد يسمى 'Splitting headache' كمتلازمة ثابتة." },
+            { q: "We are in deep trouble.", opt: ["high", "deep", "wide", "heavy"], c: 1, e: "المشاكل الكبيرة نستخدم معها 'Deep trouble'." },
+            { q: "The car was at full speed.", opt: ["top", "high", "full", "max"], c: 2, e: "نقول 'Full speed' للتعبير عن السرعة القصوى." },
+            { q: "I had a vivid dream last night.", opt: ["bright", "vivid", "strong", "clear"], c: 1, e: "الحلم المليء بالتفاصيل والوضوح يسمى 'Vivid dream'." },
+            { q: "It was a bitter cold morning.", opt: ["bitter", "sour", "hard", "strong"], c: 0, e: "البرد القارس الذي يؤلم يسمى 'Bitter cold'." },
+            { q: "He is a heavy smoker.", opt: ["hard", "big", "heavy", "strong"], c: 2, e: "كثافة التدخين تلازمها صفة 'Heavy'." },
+            { q: "They have a high standard of living.", opt: ["big", "large", "high", "tall"], c: 2, e: "مستوى المعيشة نستخدم معه 'High' أو 'Low'." },
+            { q: "I made a quick phone call.", opt: ["fast", "quick", "speedy", "prompt"], c: 1, e: "المكالمات والزيارات القصيرة نستخدم معها 'Quick'." },
+            { q: "There is a slim chance of success.", opt: ["thin", "slim", "small", "low"], c: 1, e: "الفرصة الضئيلة جداً تسمى 'Slim chance'." },
+            { q: "He gave me a blank look.", opt: ["empty", "blank", "white", "clear"], c: 1, e: "نظرة عدم الفهم تسمى 'Blank look'." },
+            { q: "We have a common goal.", opt: ["shared", "common", "same", "joint"], c: 1, e: "الأهداف المشتركة تسمى 'Common goals'." },
+            { q: "It was a foregone conclusion.", opt: ["past", "foregone", "known", "ready"], c: 1, e: "النتيجة المحسومة مسبقاً تسمى 'Foregone conclusion'." },
+            { q: "He is in a bad mood.", opt: ["bad", "evil", "dark", "sad"], c: 0, e: "المزاج السيء يسمى 'Bad mood'." },
+            { q: "They had a heated argument.", opt: ["hot", "heated", "burning", "fire"], c: 1, e: "النقاش الحاد يسمى 'Heated argument'." },
+            { q: "I have a rough idea.", opt: ["hard", "rough", "soft", "fast"], c: 1, e: "الفكرة المبدئية غير المكتملة تسمى 'Rough idea'." },
+            { q: "He is a gifted child.", opt: ["smart", "gifted", "present", "bright"], c: 1, e: "الطفل الموهوب نستخدم معه صفة 'Gifted'." },
+            { q: "It's a small world.", opt: ["little", "tiny", "small", "thin"], c: 2, e: "نقول 'Small world' عند وقوع صدفة غير متوقعة." }
+        ];
+
+        let idx = 0, score = 0;
+
+        function readOutLoud() {
+            const speech = new SpeechSynthesisUtterance(questions[idx].q);
+            speech.lang = 'en-US'; speech.rate = 0.85;
+            window.speechSynthesis.speak(speech);
+        }
+
+        function render() {
+            if(idx >= questions.length) {
+                document.getElementById('quiz-body').innerHTML = `
+                    <h2 style="color:var(--success)">عمل رائع أيها المتدربين!</h2>
+                    <p>تم اجتياز تمرين المتلازمات بنجاح.</p>
+                    <div style="font-size:2rem; margin:20px 0;">النتيجة: ${score} / ${questions.length}</div>
+                    <button class="final-btn" onclick="sendToTaha()">إرسال النتيجة للأستاذ محمد طه (واتساب)</button>
+                `;
+                return;
+            }
+            const q = questions[idx];
+            document.getElementById('q-text').innerText = q.q.replace(q.opt[q.c], "_______");
+            const box = document.getElementById('options-box');
+            box.innerHTML = "";
+            q.opt.forEach((o, i) => {
+                const b = document.createElement('button');
+                b.className = "option-btn";
+                b.innerText = o;
+                b.onclick = () => check(i);
+                box.appendChild(b);
+            });
+            document.getElementById('progress-bar').style.width = (idx / questions.length) * 100 + "%";
+            setTimeout(readOutLoud, 600);
+        }
+
+        function check(i) {
+            const q = questions[idx];
+            const correct = (i === q.c);
+            document.getElementById(correct ? 's-correct' : 's-wrong').play();
+            if(correct) {
+                score++;
+                document.getElementById('modal-res').innerText = "إجابة ممتازة ✅";
+                document.getElementById('modal-res').style.color = "var(--success)";
+            } else {
+                document.getElementById('quiz-card').classList.add('shake');
+                setTimeout(()=>document.getElementById('quiz-card').classList.remove('shake'), 400);
+                document.getElementById('modal-res').innerText = "تنبيه للخطأ ❌";
+                document.getElementById('modal-res').style.color = "var(--error)";
+            }
+            document.getElementById('modal-exp').innerText = q.e;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            idx++;
+            render();
+        }
+
+        function sendToTaha() {
+            const m = `المنصة التخصصية - إدارة محمد طه\nلقد أتممت التمرين بنتيجة: ${score}/${questions.length}`;
+            window.open(`https://wa.me/249901946410?text=${encodeURIComponent(m)}`);
+        }
+
+        render();
+        document.onkeydown = e => (e.ctrlKey || e.keyCode == 123) ? false : true;
+    </script>
+</body>
+</html>
