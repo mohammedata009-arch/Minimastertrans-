@@ -2,187 +2,211 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة البرامج التخصصية | تمرين المتلازمات</title>
+    <title>اختبار الماجستير المصغر في الترجمة - إعداد محمد طه</title>
     <style>
         :root {
-            --primary: #1e3799; --accent: #fa983a; --success: #38ada9;
-            --error: #eb2f06; --bg: #f8f9fa;
+            --primary: #1a2a6c;
+            --secondary: #b21f1f;
+            --success: #155724;
+            --danger: #721c24;
+            --gold: #fdbb2d;
+            --light: #f4f7f6;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-            background: var(--bg); margin: 0; padding-top: 110px;
-            display: flex; justify-content: center; user-select: none;
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            background: linear-gradient(-45deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradient 12s ease infinite;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; padding: 15px; 
         }
-        /* الهوية البصرية للمنصة */
-        .platform-header {
-            position: fixed; top: 0; width: 100%; background: var(--primary);
-            color: white; padding: 15px 0; text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 1000;
-        }
-        .platform-header h1 { margin: 0; font-size: 1.4rem; }
-        .platform-header p { margin: 5px 0 0; font-size: 0.9rem; color: #dcdde1; }
-
-        #quiz-card {
-            background: white; width: 95%; max-width: 700px;
-            padding: 35px; border-radius: 20px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1); text-align: center;
-        }
-        .progress-container { background: #eee; height: 12px; border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
-        #progress-bar { background: var(--accent); width: 0%; height: 100%; transition: 0.5s; }
-
-        .question-box { background: #f1f2f6; padding: 25px; border-radius: 15px; margin-bottom: 25px; }
-        .question-text { font-size: 1.5rem; color: var(--primary); font-weight: bold; direction: ltr; margin-bottom: 15px; }
+        @keyframes gradient { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
         
-        .speak-btn {
-            background: white; color: var(--primary); border: 2px solid var(--primary);
-            padding: 6px 18px; border-radius: 20px; cursor: pointer; font-weight: bold;
-            transition: 0.3s;
-        }
-        .speak-btn:hover { background: var(--primary); color: white; }
-
-        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; direction: ltr; }
-        .option-btn {
-            background: #fff; border: 2px solid #dcdde1; padding: 18px;
-            border-radius: 12px; cursor: pointer; font-size: 1.1rem; transition: 0.2s;
-        }
-        .option-btn:hover { border-color: var(--accent); transform: scale(1.02); }
-
-        /* نوافذ الشرح */
-        #modal {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.8); display: none; justify-content: center;
-            align-items: center; z-index: 2000;
-        }
-        .modal-content {
-            background: white; padding: 35px; border-radius: 20px;
-            width: 85%; max-width: 500px; text-align: center;
-        }
-        .guide-txt { color: #2f3542; line-height: 1.7; font-size: 1.15rem; margin: 25px 0; }
+        .quiz-container { background: white; width: 100%; max-width: 700px; padding: 40px; border-radius: 25px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); position: relative; }
         
-        .shake { animation: shake 0.4s; }
-        @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-8px);} 75% {transform: translateX(8px);} }
+        .badge { 
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            background: var(--gold); color: #000; padding: 8px 25px; border-radius: 30px; font-weight: bold; font-size: 0.9em; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        h1 { color: var(--primary); text-align: center; margin-bottom: 5px; font-size: 1.6em; }
+        .subtitle { text-align: center; color: #555; margin-bottom: 25px; font-weight: bold; border-bottom: 3px double #eee; padding-bottom: 12px; }
         
-        .final-btn { background: #25D366; color: white; padding: 15px; border: none; border-radius: 10px; width: 100%; font-size: 1.2rem; cursor: pointer; }
+        .progress-bar { height: 10px; background: #eee; border-radius: 5px; margin-bottom: 30px; overflow: hidden; }
+        #progress { height: 100%; background: linear-gradient(to left, var(--primary), var(--secondary)); width: 0%; transition: 0.6s; }
+        
+        .question { font-size: 1.25em; font-weight: bold; color: #2d3436; margin-bottom: 25px; line-height: 1.7; text-align: right; }
+        .example-box { background: #f0f4f8; padding: 15px; border-right: 5px solid var(--primary); margin-bottom: 20px; font-style: italic; color: #444; direction: ltr; text-align: left; border-radius: 5px; }
+
+        .options { display: grid; gap: 15px; }
+        .option-btn { 
+            padding: 16px; border: 2px solid #e0e6ed; background: var(--light); border-radius: 12px; 
+            cursor: pointer; font-size: 1em; transition: 0.3s; text-align: right; font-weight: 500; color: #333;
+        }
+        .option-btn:hover { border-color: var(--primary); background: #eef2f7; transform: scale(1.01); }
+        
+        .feedback-box { margin-top: 25px; padding: 20px; border-radius: 15px; display: none; font-weight: bold; line-height: 1.6; border: 2px solid; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+        
+        .correct { background: #d4edda; border-color: #c3e6cb; color: #155724; }
+        .wrong { background: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+        
+        #next-btn, #whatsapp-btn { width: 100%; padding: 18px; border: none; border-radius: 15px; font-size: 1.1em; font-weight: bold; cursor: pointer; margin-top: 25px; transition: 0.3s; }
+        #next-btn { background: var(--primary); color: white; }
+        #whatsapp-btn { background: #25D366; color: white; display: none; }
+        
+        #result-area { display: none; text-align: center; }
     </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
 
-    <header class="platform-header">
-        <h1>منصة البرامج التخصصية</h1>
-        <p>إدارة الأستاذ: محمد طه عطا المنان | متلازمات الصفة والاسم</p>
-    </header>
+<div class="quiz-container">
+    <div id="expert-badge" class="badge">💎 مستوى الترجمة الاحترافية</div>
+    <h1>الماجستير المصغر: فنون الصياغة والترجمة</h1>
+    <div class="subtitle">إشراف الأستاذ: محمد طه عطا المنان 🎓</div>
+    <div class="progress-bar"><div id="progress"></div></div>
 
-    <div id="quiz-card">
-        <div class="progress-container"><div id="progress-bar"></div></div>
-        <div id="quiz-body">
-            <div class="question-box">
-                <div class="question-text" id="q-text"></div>
-                <button class="speak-btn" onclick="readOutLoud()">🔊 نطق الجملة للمتدربين</button>
-            </div>
-            <div class="options-grid" id="options-box"></div>
-        </div>
+    <div id="quiz-body">
+        <div id="example-container" class="example-box" style="display:none;"></div>
+        <div class="question" id="q-text"></div>
+        <div class="options" id="q-options"></div>
+        <div id="feedback" class="feedback-box"></div>
+        <button id="next-btn" style="display:none;">تأكيد الانتقال للجولة التالية ⮕</button>
     </div>
 
-    <div id="modal">
-        <div class="modal-content">
-            <h2 id="modal-res"></h2>
-            <div class="guide-txt" id="modal-exp"></div>
-            <button onclick="closeModal()" style="background: var(--primary); color: white; padding: 12px 30px; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem;">المتابعة</button>
-        </div>
+    <div id="result-area">
+        <h2 style="color: var(--primary);">تهانينا أيها المترجمون المبدعون! 🎉</h2>
+        <div id="final-score" style="font-size: 2em; margin: 20px 0; color: var(--secondary); font-weight: bold;"></div>
+        <p>لقد أتممتم بنجاح اختبار كفاءة إعادة الصياغة ضمن برنامج الماجستير المصغر.</p>
+        <button id="whatsapp-btn">إرسال تقرير النتيجة للأستاذ محمد طه ✅</button>
     </div>
+</div>
 
-    <audio id="s-correct" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
-    <audio id="s-wrong" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
-
-    <script>
-        const questions = [
-            { q: "A heavy rain flooded the streets.", opt: ["heavy", "strong", "big", "hard"], c: 0, e: "أيها المتدربين، 'Heavy' هي الصفة المعيارية للمطر الغزير في الإنجليزية." },
-            { q: "She has a broad accent.", opt: ["wide", "broad", "large", "big"], c: 1, e: "نستخدم 'Broad' أو 'Strong' مع اللهجة (Accent)." },
-            { q: "He made a grave mistake.", opt: ["deep", "grave", "hard", "high"], c: 1, e: "الخطأ الجسيم جداً يوصف بـ 'Grave mistake' أو 'Serious'." },
-            { q: "I have a splitting headache.", opt: ["breaking", "splitting", "cutting", "hitting"], c: 1, e: "الصداع الشديد يسمى 'Splitting headache' كمتلازمة ثابتة." },
-            { q: "We are in deep trouble.", opt: ["high", "deep", "wide", "heavy"], c: 1, e: "المشاكل الكبيرة نستخدم معها 'Deep trouble'." },
-            { q: "The car was at full speed.", opt: ["top", "high", "full", "max"], c: 2, e: "نقول 'Full speed' للتعبير عن السرعة القصوى." },
-            { q: "I had a vivid dream last night.", opt: ["bright", "vivid", "strong", "clear"], c: 1, e: "الحلم المليء بالتفاصيل والوضوح يسمى 'Vivid dream'." },
-            { q: "It was a bitter cold morning.", opt: ["bitter", "sour", "hard", "strong"], c: 0, e: "البرد القارس الذي يؤلم يسمى 'Bitter cold'." },
-            { q: "He is a heavy smoker.", opt: ["hard", "big", "heavy", "strong"], c: 2, e: "كثافة التدخين تلازمها صفة 'Heavy'." },
-            { q: "They have a high standard of living.", opt: ["big", "large", "high", "tall"], c: 2, e: "مستوى المعيشة نستخدم معه 'High' أو 'Low'." },
-            { q: "I made a quick phone call.", opt: ["fast", "quick", "speedy", "prompt"], c: 1, e: "المكالمات والزيارات القصيرة نستخدم معها 'Quick'." },
-            { q: "There is a slim chance of success.", opt: ["thin", "slim", "small", "low"], c: 1, e: "الفرصة الضئيلة جداً تسمى 'Slim chance'." },
-            { q: "He gave me a blank look.", opt: ["empty", "blank", "white", "clear"], c: 1, e: "نظرة عدم الفهم تسمى 'Blank look'." },
-            { q: "We have a common goal.", opt: ["shared", "common", "same", "joint"], c: 1, e: "الأهداف المشتركة تسمى 'Common goals'." },
-            { q: "It was a foregone conclusion.", opt: ["past", "foregone", "known", "ready"], c: 1, e: "النتيجة المحسومة مسبقاً تسمى 'Foregone conclusion'." },
-            { q: "He is in a bad mood.", opt: ["bad", "evil", "dark", "sad"], c: 0, e: "المزاج السيء يسمى 'Bad mood'." },
-            { q: "They had a heated argument.", opt: ["hot", "heated", "burning", "fire"], c: 1, e: "النقاش الحاد يسمى 'Heated argument'." },
-            { q: "I have a rough idea.", opt: ["hard", "rough", "soft", "fast"], c: 1, e: "الفكرة المبدئية غير المكتملة تسمى 'Rough idea'." },
-            { q: "He is a gifted child.", opt: ["smart", "gifted", "present", "bright"], c: 1, e: "الطفل الموهوب نستخدم معه صفة 'Gifted'." },
-            { q: "It's a small world.", opt: ["little", "tiny", "small", "thin"], c: 2, e: "نقول 'Small world' عند وقوع صدفة غير متوقعة." }
-        ];
-
-        let idx = 0, score = 0;
-
-        function readOutLoud() {
-            const speech = new SpeechSynthesisUtterance(questions[idx].q);
-            speech.lang = 'en-US'; speech.rate = 0.85;
-            window.speechSynthesis.speak(speech);
+<script>
+    // تم إيقاف رمز المرور كما طلبت - يفتح الاختبار مباشرة
+    const questions = [
+        { 
+            q: "أي من الخيارات يمثل أفضل إعادة صياغة احترافية لهذه الجملة؟", 
+            ex: "Original: The company decided to terminate the contract due to lack of funds.",
+            options: ["The company stopped the contract because they had no money.", "Due to financial constraints, the organization opted to end the agreement.", "The company didn't like the contract so they ended it."], 
+            correct: 1, 
+            explain: "استخدام 'financial constraints' و 'opted to end' يرفع من مستوى النص ليكون أكاديمياً ورسمياً." 
+        },
+        { 
+            q: "أيها المتدربون، كيف تتعاملون مع التعبيرات الاصطلاحية (Idioms) عند الترجمة للأغراض العلمية؟", 
+            options: ["نترجمها حرفياً لنحافظ على جمالية النص الأصلي.", "نستبدلها بمعناها المباشر والدقيق (Direct Meaning).", "نحذفها تماماً لأنها غير مهمة."], 
+            correct: 1, 
+            explain: "الوضوح والدقة هما الأولوية في الترجمة العلمية، لذا نتجنب المجاز ونستخدم المعنى المباشر." 
+        },
+        { 
+            q: "ما هي التقنية المستخدمة في إعادة الصياغة عند تحويل 'Active' إلى 'Passive'؟", 
+            ex: "Sentence: The researcher analyzed the data.",
+            options: ["تغيير المفردات (Synonyms).", "تغيير البنية القواعدية (Grammatical Structure).", "التلخيص (Summarizing)."], 
+            correct: 1, 
+            explain: "تحويل الجملة إلى 'The data was analyzed' يغير التركيز القواعدي للنص." 
+        },
+        { 
+            q: "عند ترجمة نص قانوني، أي العناصر هو الأهم عند إعادة الصياغة؟", 
+            options: ["تبسيط اللغة للجمهور العام لسهولة الفهم.", "الحفاظ على النغمة الرسمية والدقة القانونية الصارمة.", "تقليل عدد الكلمات قدر الإمكان للاختصار."], 
+            correct: 1, 
+            explain: "في النصوص القانونية، الدقة (Accuracy) مقدمة على التبسيط لمنع التأويلات الخاطئة." 
+        },
+        { 
+            q: "ما هو الخطأ الجوهري في إعادة صياغة الجملة التالية؟", 
+            ex: "Original: Smoking is prohibited in this area.",
+            options: ["إعادة الصياغة: You can't smoke here.", "إعادة الصياغة: Lighting a cigarette is allowed.", "إعادة الصياغة: This zone is smoke-free."], 
+            correct: 1, 
+            explain: "الخيار الثاني يغير المعنى تماماً (Allowed)، وهذا خطأ جسيم في الترجمة." 
+        },
+        { 
+            q: "أيها المتدربون، متى نلجأ لاستخدام تقنية 'التوسيع' (Expansion) في الترجمة؟", 
+            options: ["عندما لا نجد مرادفاً مباشراً للمصطلح الثقافي ونحتاج لشرحه.", "عندما نريد زيادة عدد كلمات المقال لرفع التكلفة.", "عندما يكون المترجم غير متأكد من الكلمة المناسبة."], 
+            correct: 0, 
+            explain: "التوسيع أداة ضرورية لنقل المفاهيم التي لا يوجد لها مقابل ثقافي في اللغة الأخرى." 
+        },
+        { 
+            q: "ما هي أفضل إعادة صياغة بأسلوب 'Concise' (مختصر) لهذه الجملة؟", 
+            ex: "Original: In spite of the fact that it was raining, we went out.",
+            options: ["It rained but we went out anyway.", "Despite the rain, we went out.", "We went out although it was raining outside."], 
+            correct: 1, 
+            explain: "كلمة 'Despite' هي البديل الأكثر اختصاراً واحترافية للعبارة الطويلة 'In spite of the fact that'." 
+        },
+        { 
+            q: "في برنامج الماجستير، ماذا نعني بمصطلح (Register) في الترجمة؟", 
+            options: ["تسجيل بيانات الطلاب في الموقع.", "مستوى رسمية اللغة المستخدمة (Formal vs Informal).", "عدد الكلمات المترجمة في الساعة."], 
+            correct: 1, 
+            explain: "الـ Register هو اختيار الكلمات المناسبة للسياق (مثلاً لغة الشارع تختلف عن لغة البحث العلمي)." 
+        },
+        { 
+            q: "أي الخيارات يمثل البديل الأكاديمي (Academic Synonym) للفعل 'Look into'؟", 
+            options: ["Check out", "Investigate", "See about"], 
+            correct: 1, 
+            explain: "في الكتابة الأكاديمية، نفضل الأفعال اللاتينية الأصل مثل 'Investigate' على الأفعال المركبة." 
+        },
+        { 
+            q: "أيها المتدربون، ما هو الفرق الرئيسي بين إعادة الصياغة والتلخيص؟", 
+            options: ["إعادة الصياغة تكون بنفس طول النص الأصلي تقريباً، بينما التلخيص أقصر.", "إعادة الصياغة دائماً أطول من النص الأصلي بمرتين.", "لا يوجد فرق، كلاهما يعطي معنى مختلفاً."], 
+            correct: 0, 
+            explain: "إعادة الصياغة تنقل كل التفاصيل بكلمات جديدة، بينما التلخيص يختزل النص في الأفكار الرئيسية فقط." 
         }
+    ];
 
-        function render() {
-            if(idx >= questions.length) {
-                document.getElementById('quiz-body').innerHTML = `
-                    <h2 style="color:var(--success)">عمل رائع أيها المتدربين!</h2>
-                    <p>تم اجتياز تمرين المتلازمات بنجاح.</p>
-                    <div style="font-size:2rem; margin:20px 0;">النتيجة: ${score} / ${questions.length}</div>
-                    <button class="final-btn" onclick="sendToTaha()">إرسال النتيجة للأستاذ محمد طه (واتساب)</button>
-                `;
-                return;
-            }
-            const q = questions[idx];
-            document.getElementById('q-text').innerText = q.q.replace(q.opt[q.c], "_______");
-            const box = document.getElementById('options-box');
-            box.innerHTML = "";
-            q.opt.forEach((o, i) => {
-                const b = document.createElement('button');
-                b.className = "option-btn";
-                b.innerText = o;
-                b.onclick = () => check(i);
-                box.appendChild(b);
-            });
-            document.getElementById('progress-bar').style.width = (idx / questions.length) * 100 + "%";
-            setTimeout(readOutLoud, 600);
+    let current = 0, score = 0;
+    const qText = document.getElementById('q-text'), qOptions = document.getElementById('q-options'),
+          feedback = document.getElementById('feedback'), nextBtn = document.getElementById('next-btn'),
+          prog = document.getElementById('progress'), badge = document.getElementById('expert-badge'),
+          exBox = document.getElementById('example-container');
+
+    function loadQuestion() {
+        const q = questions[current];
+        badge.style.display = current >= 7 ? 'block' : 'none';
+        
+        qText.innerText = `السؤال ${current + 1}: ${q.q}`;
+        if(q.ex) { exBox.innerText = q.ex; exBox.style.display = 'block'; }
+        else { exBox.style.display = 'none'; }
+
+        qOptions.innerHTML = ''; feedback.style.display = 'none'; nextBtn.style.display = 'none';
+        prog.style.width = (current / questions.length * 100) + '%';
+        
+        q.options.forEach((opt, i) => {
+            const btn = document.createElement('button'); btn.className = 'option-btn';
+            btn.innerText = opt; btn.onclick = () => checkAnswer(i); qOptions.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(i) {
+        const q = questions[current];
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(b => b.disabled = true);
+        feedback.style.display = 'block';
+        if(i === q.correct) {
+            score++; feedback.className = 'feedback-box correct';
+            feedback.innerText = "أحسنتم أيها المتدربون! إجابة صحيحة. ✅ " + q.explain;
+        } else {
+            feedback.className = 'feedback-box wrong';
+            feedback.innerText = "انتبهوا.. الإجابة الصحيحة كانت تتطلب تركيزاً أدق. ❌ " + q.explain;
         }
+        nextBtn.style.display = 'block';
+    }
 
-        function check(i) {
-            const q = questions[idx];
-            const correct = (i === q.c);
-            document.getElementById(correct ? 's-correct' : 's-wrong').play();
-            if(correct) {
-                score++;
-                document.getElementById('modal-res').innerText = "إجابة ممتازة ✅";
-                document.getElementById('modal-res').style.color = "var(--success)";
-            } else {
-                document.getElementById('quiz-card').classList.add('shake');
-                setTimeout(()=>document.getElementById('quiz-card').classList.remove('shake'), 400);
-                document.getElementById('modal-res').innerText = "تنبيه للخطأ ❌";
-                document.getElementById('modal-res').style.color = "var(--error)";
-            }
-            document.getElementById('modal-exp').innerText = q.e;
-            document.getElementById('modal').style.display = 'flex';
+    nextBtn.onclick = () => {
+        current++;
+        if(current < questions.length) loadQuestion();
+        else {
+            document.getElementById('quiz-body').style.display = 'none';
+            document.getElementById('result-area').style.display = 'block';
+            document.getElementById('final-score').innerText = `النتيجة النهائية: ${score} من ${questions.length}`;
+            document.getElementById('whatsapp-btn').style.display = 'block';
+            prog.style.width = '100%';
         }
+    };
 
-        function closeModal() {
-            document.getElementById('modal').style.display = 'none';
-            idx++;
-            render();
-        }
+    document.getElementById('whatsapp-btn').onclick = () => {
+        const msg = encodeURIComponent(`الأستاذ محمد طه، لقد أكملنا اختبار "الماجستير المصغر في الترجمة" بنجاح.\nالنتيجة المحققة: ${score} من ${questions.length}.\nاسم المتدرب: [اكتب اسمك هنا] 🎓`);
+        window.open(`https://wa.me/249901946410?text=${msg}`);
+    };
 
-        function sendToTaha() {
-            const m = `المنصة التخصصية - إدارة محمد طه\nلقد أتممت التمرين بنتيجة: ${score}/${questions.length}`;
-            window.open(`https://wa.me/249901946410?text=${encodeURIComponent(m)}`);
-        }
-
-        render();
-        document.onkeydown = e => (e.ctrlKey || e.keyCode == 123) ? false : true;
-    </script>
+    loadQuestion();
+</script>
 </body>
 </html>
